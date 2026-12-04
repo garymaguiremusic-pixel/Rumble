@@ -8,17 +8,6 @@ using Catch::Approx;
 
 namespace
 {
-    struct JuceInit
-    {
-        ScopedJuceInitialiser_GUI init;
-    };
-
-    JuceInit& juceInit()
-    {
-        static JuceInit j;
-        return j;
-    }
-
     void setParam (RumbleProcessor& p, const String& id, float value)
     {
         auto* param = p.apvts.getParameter (id);
@@ -41,7 +30,6 @@ namespace
 
 TEST_CASE ("Every parameter knob moves in whole steps")
 {
-    juceInit();
     RumbleProcessor p;
     for (auto* param : p.getParameters())
         if (auto* f = dynamic_cast<AudioParameterFloat*> (param))
@@ -55,7 +43,6 @@ TEST_CASE ("Every parameter knob moves in whole steps")
 
 TEST_CASE ("Plugin state round trip: parameters, chains, clip curve, locks")
 {
-    juceInit();
     TempFolder tmp;
     RumbleProcessor a;
     a.presets = rpreset::PresetManager (tmp.dir);
@@ -88,7 +75,6 @@ TEST_CASE ("Plugin state round trip: parameters, chains, clip curve, locks")
 
 TEST_CASE ("Chain edits: add, move, remove, bypass")
 {
-    juceInit();
     RumbleProcessor p;
     REQUIRE (p.getChain (0).modules.size() == 2);
     p.addModule (0, rumble::ModuleType::Distortion, 1);
@@ -112,7 +98,6 @@ TEST_CASE ("Chain edits: add, move, remove, bypass")
 
 TEST_CASE ("Every factory preset loads")
 {
-    juceInit();
     TempFolder tmp;
     RumbleProcessor p;
     p.presets = rpreset::PresetManager (tmp.dir);
@@ -129,7 +114,6 @@ TEST_CASE ("Every factory preset loads")
 
 TEST_CASE ("User presets: save, load, rename, favourite, delete")
 {
-    juceInit();
     TempFolder tmp;
     RumbleProcessor p;
     p.presets = rpreset::PresetManager (tmp.dir);
@@ -172,7 +156,6 @@ TEST_CASE ("User presets: save, load, rename, favourite, delete")
 
 TEST_CASE ("Locked sections keep their settings when a global preset loads")
 {
-    juceInit();
     TempFolder tmp;
     RumbleProcessor p;
     p.presets = rpreset::PresetManager (tmp.dir);
@@ -198,7 +181,6 @@ TEST_CASE ("Locked sections keep their settings when a global preset loads")
 
 TEST_CASE ("Export renders WAV files")
 {
-    juceInit();
     RumbleProcessor p;
     p.setPlayConfigDetails (0, 2, 48000.0, 512);
     p.prepareToPlay (48000.0, 512);
@@ -218,7 +200,6 @@ TEST_CASE ("Export renders WAV files")
 
 TEST_CASE ("Live processing: MIDI note triggers the kick, latency is reported")
 {
-    juceInit();
     RumbleProcessor p;
     p.setPlayConfigDetails (0, 2, 48000.0, 512);
     p.prepareToPlay (48000.0, 512);
