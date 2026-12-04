@@ -1,0 +1,10 @@
+build/
+build-*/
+dist/
+out/
+.DS_Store
+*.user
+.vs/
+.vscode/
+__pycache__/
+*.pyc
